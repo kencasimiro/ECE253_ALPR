@@ -52,7 +52,7 @@ ece253_night_alpr/
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/<your-username>/ece253_night_alpr.git
+   git clone https://github.com/kencasimiro/ece253_night_alpr.git
    cd ece253_night_alpr
    ```
 
