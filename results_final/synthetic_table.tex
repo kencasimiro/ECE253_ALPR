@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Full-reference restoration and OCR ablation on the Controlled Synthetic Benchmark (198 images).}
+\label{tab:synthetic_results}
+\vspace{0.1cm}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Pipeline ID} & \textbf{PSNR (dB)}$\uparrow$ & \textbf{SSIM}$\uparrow$ & \textbf{NIQE}$\downarrow$ & \textbf{mAP@50 (\%)}$\uparrow$ & \textbf{CER}$\downarrow$ & \textbf{Exact (\%)}$\uparrow$ \\ \midrule
+\texttt{Baseline-Raw} & 12.21 & 0.136 & 5.71 & 0.0 & 0.699 & 0.0 \\
+\midrule
+\texttt{S1-Conv} & 11.72 & 0.343 & 5.89 & 0.0 & 0.673 & 0.0 \\
+\texttt{S1-AI-Base} & 10.16 & 0.205 & 5.81 & 0.0 & 0.688 & 0.0 \\
+\texttt{S1-AI-Ours} & 12.42 & 0.209 & 5.81 & 0.0 & 0.683 & 0.0 \\
+\midrule
+\texttt{S2-Conv} & 11.69 & 0.115 & 5.70 & 0.0 & 0.735 & 0.0 \\
+\texttt{S2-Conv-Ours} & 11.65 & 0.115 & 5.70 & 0.0 & 0.732 & 0.0 \\
+\texttt{S2-AI-Ours} & 12.84 & 0.518 & 5.84 & 0.0 & 0.613 & 0.0 \\
+\midrule
+\texttt{Cascade-A} & 11.98 & 0.290 & 5.87 & 0.0 & 0.664 & 0.0 \\
+\texttt{Cascade-B} & 9.23 & 0.073 & 5.67 & 0.0 & 0.835 & 0.0 \\
+\texttt{Hybrid-AI} & 12.23 & 0.532 & 5.82 & 0.0 & 0.610 & 0.0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Restoration and ALPR ablation on CCPD-Blur (500 images).}
+\label{tab:ccpd_blur_results}
+\vspace{0.1cm}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Pipeline ID} & \textbf{PSNR (dB)}$\uparrow$ & \textbf{SSIM}$\uparrow$ & \textbf{NIQE}$\downarrow$ & \textbf{mAP@50 (\%)}$\uparrow$ & \textbf{CER}$\downarrow$ & \textbf{Exact (\%)}$\uparrow$ \\ \midrule
+\texttt{Baseline-Raw} & 42.75 & 0.987 & 5.93 & 59.7 & 0.715 & 0.4 \\
+\midrule
+\texttt{S1-Conv} & 23.79 & 0.879 & 5.93 & 50.9 & 0.655 & 1.2 \\
+\texttt{S1-AI-Base} & 12.84 & 0.702 & 5.94 & 43.5 & 0.768 & 0.2 \\
+\texttt{S1-AI-Ours} & 18.95 & 0.765 & 5.94 & 52.2 & 0.723 & 0.6 \\
+\midrule
+\texttt{S2-Conv} & 32.51 & 0.914 & 5.91 & 49.9 & 0.725 & 2.0 \\
+\texttt{S2-Conv-Ours} & 32.60 & 0.914 & 5.91 & 49.7 & 0.722 & 1.8 \\
+\texttt{S2-AI-Ours} & 29.69 & 0.844 & 5.90 & 79.5 & 0.675 & 1.6 \\
+\midrule
+\texttt{Cascade-A} & 23.42 & 0.794 & 5.89 & 38.7 & 0.695 & 1.0 \\
+\texttt{Cascade-B} & 20.97 & 0.695 & 5.83 & 25.4 & 0.721 & 0.8 \\
+\texttt{Hybrid-AI} & 17.90 & 0.675 & 5.90 & 73.1 & 0.718 & 0.8 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Macro-averaged restoration and ALPR metrics across Synthetic, CCPD, and UCSD datasets.}
+\label{tab:macro_summary}
+\vspace{0.1cm}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Pipeline ID} & \textbf{PSNR (dB)}$\uparrow$ & \textbf{SSIM}$\uparrow$ & \textbf{NIQE}$\downarrow$ & \textbf{mAP@50 (\%)}$\uparrow$ & \textbf{CER}$\downarrow$ & \textbf{Exact (\%)}$\uparrow$ \\ \midrule
+\texttt{Baseline-Raw} & 33.28 & 0.770 & 5.75 & 38.9 & 0.618 & 4.3 \\
+\midrule
+\texttt{S1-Conv} & 20.55 & 0.703 & 5.88 & 36.4 & 0.593 & 4.4 \\
+\texttt{S1-AI-Base} & 12.77 & 0.566 & 5.77 & 31.6 & 0.643 & 4.1 \\
+\texttt{S1-AI-Ours} & 17.40 & 0.609 & 5.77 & 35.0 & 0.619 & 4.8 \\
+\midrule
+\texttt{S2-Conv} & 26.43 & 0.700 & 5.73 & 34.3 & 0.617 & 5.2 \\
+\texttt{S2-Conv-Ours} & 26.47 & 0.700 & 5.73 & 34.3 & 0.612 & 4.9 \\
+\texttt{S2-AI-Ours} & 25.29 & 0.753 & 5.88 & 56.6 & 0.579 & 4.8 \\
+\midrule
+\texttt{Cascade-A} & 20.19 & 0.619 & 5.86 & 31.1 & 0.601 & 5.0 \\
+\texttt{Cascade-B} & 17.89 & 0.499 & 5.71 & 24.3 & 0.654 & 4.0 \\
+\texttt{Hybrid-AI} & 16.57 & 0.630 & 5.86 & 52.6 & 0.600 & 4.5 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

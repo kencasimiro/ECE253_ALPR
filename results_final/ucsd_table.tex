@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Restoration and ALPR ablation on the collected UCSD nighttime dataset (50 images).}
+\label{tab:ucsd_results}
+\vspace{0.1cm}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Pipeline ID} & \textbf{NIQE}$\downarrow$ & \textbf{mAP@50 (\%)}$\uparrow$ & \textbf{AP@70 (\%)}$\uparrow$ & \textbf{CER}$\downarrow$ & \textbf{Exact (\%)}$\uparrow$ \\ \midrule
+\texttt{Baseline-Raw} & 5.29 & 23.1 & 12.0 & 0.714 & 8.0 \\
+\midrule
+\texttt{S1-Conv} & 5.73 & 27.2 & 11.2 & 0.749 & 4.0 \\
+\texttt{S1-AI-Base} & 5.23 & 20.0 & 11.0 & 0.760 & 6.0 \\
+\texttt{S1-AI-Ours} & 5.23 & 20.0 & 11.4 & 0.749 & 8.0 \\
+\midrule
+\texttt{S2-Conv} & 5.24 & 17.0 & 14.1 & 0.708 & 6.0 \\
+\texttt{S2-Conv-Ours} & 5.24 & 17.2 & 12.7 & 0.689 & 6.0 \\
+\texttt{S2-AI-Ours} & 5.85 & 62.6 & 42.1 & 0.680 & 6.0 \\
+\midrule
+\texttt{Cascade-A} & 5.73 & 27.1 & 11.5 & 0.729 & 6.0 \\
+\texttt{Cascade-B} & 5.38 & 14.9 & 7.1 & 0.755 & 4.0 \\
+\texttt{Hybrid-AI} & 5.81 & 68.4 & 52.2 & 0.701 & 6.0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
