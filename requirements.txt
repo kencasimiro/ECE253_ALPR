@@ -1,0 +1,18 @@
+# Core Classical DIP & Metrics
+numpy>=1.26
+scipy>=1.11
+opencv-python>=4.9
+PyWavelets>=1.6
+scikit-image>=0.22
+pandas>=2.1
+matplotlib>=3.8
+
+# Deep Learning & ALPR
+torch>=2.1
+torchvision>=0.16
+ultralytics>=8.2
+easyocr>=1.7.2
+
+# Optional: Uncomment if using official SwinIR weights or calibrated NIQE
+# timm>=1.0
+# pyiqa>=0.1.17
