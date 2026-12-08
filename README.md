@@ -108,6 +108,34 @@ Because CCPD2019 is $\sim 12\text{ GB}$, it is excluded from Git. To run the CCP
    └── ccpd_fn/     # Used for CCPD-Distance (N=500)
    ```
 
+#### Direct Download via Zenodo Mirror (Recommended — `curl` or `wget`)
+```bash
+mkdir -p dataset_ccpd
+
+# Using curl (works out-of-the-box on macOS & Linux):
+curl -L "https://zenodo.org/records/15647076/files/CCPD2019.tar.xz?download=1" -o CCPD2019.tar.xz
+
+# Or using wget:
+# wget -O CCPD2019.tar.xz "https://zenodo.org/records/15647076/files/CCPD2019.tar.xz?download=1"
+
+# Extract into dataset_ccpd/ and remove the archive to save disk space:
+tar -xf CCPD2019.tar.xz -C dataset_ccpd --strip-components=1
+rm CCPD2019.tar.xz
+```
+
+#### Verify CCPD Extraction
+Run this quick check to confirm the three required subdirectories are populated:
+```bash
+ls -d dataset_ccpd/ccpd_db dataset_ccpd/ccpd_blur dataset_ccpd/ccpd_fn
+```
+Expected layout:
+```text
+dataset_ccpd/
+├── ccpd_db/     # Automatically filtered to dark frames (brightness <= 55) for CCPD-Night (N=500)
+├── ccpd_blur/   # Used for CCPD-Blur (N=500)
+└── ccpd_fn/     # Used for CCPD-Distance (N=500)
+```
+
 ## Usage
 
 ### Quick Smoke Test (Fast Verification)
