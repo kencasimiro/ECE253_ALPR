@@ -43,7 +43,7 @@ ece253_night_alpr/
 ├── data_ucsd/               # Included: 50 UCSD Nighttime Field captures (Gilman, Hopkins, Pangea)
 ├── dataset_ccpd/            # External (not tracked in Git): CCPD2019 subsets
 ├── weights/                 # Pretrained model checkpoints (YOLOv8n, Zero-DCE, SwinIR)
-├── results_final/           # Output tables (.tex/.csv) and 2x5 visual comparison strips
+├── results_final/           # Saved benchmark tables (.tex/.csv), figures, and 2x5 visual strips
 └── README.md
 ```
 
@@ -65,18 +65,17 @@ ece253_night_alpr/
    ```
 
    **Required Libraries (`requirements.txt`):**
-   * **Deep Learning & Models:** `torch`, `torchvision`, `timm` (SwinIR architecture), `ultralytics` (YOLOv8n plate detection), and `easyocr` (text recognition).
-   * **Classical DIP & Metrics:** `opencv-python`, `PyWavelets` (2D-DWT `db4` BayesShrink), `scikit-image` (PSNR/SSIM), `scipy`, and `numpy`.
-   * **Exports & Visuals:** `pandas` (LaTeX/summary tables), `matplotlib` ($2 \times 5$ visual comparison strips), `Pillow`, and `tqdm`.
+   - **Deep Learning & Models:** `torch`, `torchvision`, `timm` (SwinIR architecture), `ultralytics` (YOLOv8n plate detection), and `easyocr` (text recognition).
+   - **Classical DIP & Metrics:** `opencv-python`, `PyWavelets` (2D-DWT `db4` BayesShrink), `scikit-image` (PSNR/SSIM), `scipy`, and `numpy`.
+   - **Exports & Visuals:** `pandas` (LaTeX/summary tables), `matplotlib` ($2 \times 5$ visual comparison strips), `Pillow`, and `tqdm`.
 
    *(Supports CUDA GPUs, Apple Silicon MPS via `--use_gpu`, or CPU fallback.)*
 
 3. **Pretrained Weights:**
    Place or download the following weights into your configured `weights/` directory:
-
-   * **YOLOv8n License Plate Detector:** Pretrained license-plate detection weights (`.pt`).
-   * **Zero-DCE:** Official `Epoch99.pth` weights from [Li-Chongyi/Zero-DCE](https://github.com/Li-Chongyi/Zero-DCE).
-   * **SwinIR $4\times$ (`real_sr`):** Official `003_realSR_BSRGAN_DFO_s64w8_SwinIR-M_x4_GAN.pth` from [JingyunLiang/SwinIR](https://github.com/JingyunLiang/SwinIR).
+   - **YOLOv8n License Plate Detector:** Pretrained license-plate detection weights (`.pt`).
+   - **Zero-DCE:** Official `Epoch99.pth` weights from [Li-Chongyi/Zero-DCE](https://github.com/Li-Chongyi/Zero-DCE).
+   - **SwinIR $4\times$ (`real_sr`):** Official `003_realSR_BSRGAN_DFO_s64w8_SwinIR-M_x4_GAN.pth` from [JingyunLiang/SwinIR](https://github.com/JingyunLiang/SwinIR).
 
 ## Datasets
 
@@ -87,10 +86,9 @@ This dataset is **already included** in the `data_ucsd/` folder. It contains **5
 ### 2. Controlled Synthetic Benchmark (Auto-Generated)
 
 Generated automatically at runtime via `degradation.py` using clean daytime reference plates swept across:
-
-* Readout noise: $\sigma_{\text{read}} \in \{15, 30, 50\}$
-* Defocus blur radius: $R \in \{2, 4, 6\}$
-* Decimation factor: $M = 2$
+- Readout noise: $\sigma_{\text{read}} \in \{15, 30, 50\}$
+- Defocus blur radius: $R \in \{2, 4, 6\}$
+- Decimation factor: $M = 2$
 
 With `--synth_plates 22`, this produces **198 paired images** for exact full-reference PSNR and SSIM evaluation.
 
@@ -127,13 +125,6 @@ rm CCPD2019.tar.xz
 Run this quick check to confirm the three required subdirectories are populated:
 ```bash
 ls -d dataset_ccpd/ccpd_db dataset_ccpd/ccpd_blur dataset_ccpd/ccpd_fn
-```
-Expected layout:
-```text
-dataset_ccpd/
-├── ccpd_db/     # Automatically filtered to dark frames (brightness <= 55) for CCPD-Night (N=500)
-├── ccpd_blur/   # Used for CCPD-Blur (N=500)
-└── ccpd_fn/     # Used for CCPD-Distance (N=500)
 ```
 
 ## Usage
@@ -174,6 +165,28 @@ python run_all.py \
     --use_gpu
 ```
 
+## Results Folder (`results_final/`)
+
+All quantitative outputs, paper-ready LaTeX tables, and qualitative visual diagnostics from the 1,748-image benchmark are saved in `results_final/` (smoke-test runs write the same structure to `results_check/`):
+
+```text
+results_final/
+├── synthetic_table.tex          # LaTeX table: Controlled Synthetic Benchmark (N=198)
+├── ccpd_night_table.tex         # LaTeX table: CCPD-Night dark-filtered split (N=500)
+├── ccpd_blur_table.tex          # LaTeX table: CCPD-Blur motion/defocus split (N=500)
+├── ccpd_distance_table.tex      # LaTeX table: CCPD-Distance small-plate split (N=500)
+├── ucsd_table.tex               # LaTeX table: UCSD Nighttime Field Dataset (N=50)
+├── all_datasets_table.tex       # Combined LaTeX table & macro-averaged summary across all 5 splits
+├── *.csv                        # Raw per-dataset and macro-averaged metric spreadsheets
+├── proposal_figure.png          # 5-panel artifact progression strip (Clean → Noise → Blur/LR → Combined → Restored)
+└── visuals/                     # 2x5 side-by-side rectified plate restoration strips with EasyOCR predictions & CER
+    ├── synthetic/               # Sample visual strips from the Controlled Synthetic sweep
+    ├── ccpd_night/              # Sample visual strips from CCPD-Night
+    ├── ccpd_blur/               # Sample visual strips from CCPD-Blur
+    ├── ccpd_distance/           # Sample visual strips from CCPD-Distance
+    └── ucsd/                    # Sample visual strips from the UCSD Nighttime Field Dataset
+```
+
 ## Final Benchmark Results (1,748 Images)
 
 ### Macro-Averaged Summary (All 5 Datasets)
@@ -193,9 +206,9 @@ python run_all.py \
 
 ### Per-Dataset Key Findings
 
-* **CCPD-Night ($N = 500$):** `S2-AI-Ours` (SwinIR $4\times$) leads localization (`66.20%` mAP@50, `51.83%` AP@70) and Exact Accuracy (`8.20%`), while classical `S1-Conv` achieves the lowest CER (`0.446` vs. `0.491` raw).
-* **CCPD-Blur ($N = 500$):** `S2-AI-Ours` boosts mAP@50 by `+19.8` points (`79.51%` vs. `59.73%` raw) and AP@70 to `73.74%`. Classical `S1-Conv` achieves the lowest blur CER (`0.655`), and `S2-Conv` reaches `2.00%` Exact Accuracy.
-* **CCPD-Distance ($N = 500$):** `S2-AI-Ours` leads detection (`74.42%` mAP@50, `56.46%` AP@70), while classical `S2-Conv` achieves the lowest CER (`0.423`) and highest Exact Accuracy (`11.00%`).
-* **Controlled Synthetic ($N = 198$):** `Hybrid-AI` achieves the highest SSIM (`0.532`, $3.9\times$ baseline) and lowest CER (`0.610`), while `S2-AI-Ours` leads PSNR (`12.84 dB`). `Cascade-A` decisively outperforms reversed `Cascade-B` (`+2.76 dB` PSNR, $4\times$ SSIM, `-0.171` CER), validating our noise-coloring hypothesis.
-* **UCSD Nighttime Field ($N = 50$):** `Hybrid-AI` nearly triples YOLOv8n detection (`68.40%` mAP@50 vs. `23.08%` raw) and quadruples strict AP@70 (`52.21%` vs. `12.00%`), while `S2-AI-Ours` achieves the lowest CER (`0.680`).
-* **Modification 1 (`S1-AI-Ours` vs. `S1-AI-Base`):** Adding the retroreflective glare mask and scene luminance gate improves macro mAP@50 (`+3.43%`), AP@70 (`+3.22%`), Exact Accuracy (`+0.76%`), and CER (`-0.024`) over unmodified Zero-DCE.
+- **CCPD-Night ($N = 500$):** `S2-AI-Ours` (SwinIR $4\times$) leads localization (`66.20%` mAP@50, `51.83%` AP@70) and Exact Accuracy (`8.20%`), while classical `S1-Conv` achieves the lowest CER (`0.446` vs. `0.491` raw).
+- **CCPD-Blur ($N = 500$):** `S2-AI-Ours` boosts mAP@50 by `+19.8` points (`79.51%` vs. `59.73%` raw) and AP@70 to `73.74%`. Classical `S1-Conv` achieves the lowest blur CER (`0.655`), and `S2-Conv` reaches `2.00%` Exact Accuracy.
+- **CCPD-Distance ($N = 500$):** `S2-AI-Ours` leads detection (`74.42%` mAP@50, `56.46%` AP@70), while classical `S2-Conv` achieves the lowest CER (`0.423`) and highest Exact Accuracy (`11.00%`).
+- **Controlled Synthetic ($N = 198$):** `Hybrid-AI` achieves the highest SSIM (`0.532`, $3.9\times$ baseline) and lowest CER (`0.610`), while `S2-AI-Ours` leads PSNR (`12.84 dB`). `Cascade-A` decisively outperforms reversed `Cascade-B` (`+2.76 dB` PSNR, $4\times$ SSIM, `-0.171` CER), validating our noise-coloring hypothesis.
+- **UCSD Nighttime Field ($N = 50$):** `Hybrid-AI` nearly triples YOLOv8n detection (`68.40%` mAP@50 vs. `23.08%` raw) and quadruples strict AP@70 (`52.21%` vs. `12.00%`), while `S2-AI-Ours` achieves the lowest CER (`0.680`).
+- **Modification 1 (`S1-AI-Ours` vs. `S1-AI-Base`):** Adding the retroreflective glare mask and scene luminance gate improves macro mAP@50 (`+3.43%`), AP@70 (`+3.22%`), Exact Accuracy (`+0.76%`), and CER (`-0.024`) over unmodified Zero-DCE.
